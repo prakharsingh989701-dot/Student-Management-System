@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Student Management Dashboard</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="bg-wash" aria-hidden="true"></div>
+
+  <!-- ============ TOP NAVIGATION ============ -->
+  <header class="navbar">
+    <div class="navbar-left">
+      <div class="logo-mark">
+        <i class="fa-solid fa-graduation-cap"></i>
+      </div>
+      <div class="navbar-titles">
+        <h1>Inverties University</h1>
+        <span>Student Management</span>
+      </div>
+    </div>
+
+    <div class="navbar-search">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" id="search" placeholder="Search students by name, course, or email…" autocomplete="off" />
+      <kbd>⌘K</kbd>
+    </div>
+
+    <div class="navbar-right">
+      <button class="icon-btn" type="button" aria-label="Notifications">
+        <i class="fa-regular fa-bell"></i>
+        <span class="notif-dot"></span>
+      </button>
+      <div class="divider-v"></div>
+      <button class="profile-chip" type="button">
+        <span class="avatar-sm">A</span>
+        <span class="profile-info">
+          <strong>Admin</strong>
+          <small>Registrar's Office</small>
+        </span>
+        <i class="fa-solid fa-chevron-down"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============ DASHBOARD BODY ============ -->
+  <main class="dashboard-wrap">
+
+    <!-- ===== STATS ROW ===== -->
+    <section class="stats-grid">
+      <div class="stat-card fade-in" style="--d:0s">
+        <div class="stat-icon blue"><i class="fa-solid fa-users"></i></div>
+        <div class="stat-text">
+          <span class="stat-value" id="statTotal" data-count="0">0</span>
+          <span class="stat-label">Total Students</span>
+        </div>
+      </div>
+
+      <div class="stat-card fade-in" style="--d:0.06s">
+        <div class="stat-icon indigo"><i class="fa-solid fa-layer-group"></i></div>
+        <div class="stat-text">
+          <span class="stat-value" id="statCourses" data-count="0">0</span>
+          <span class="stat-label">Active Courses</span>
+        </div>
+      </div>
+
+      <div class="stat-card fade-in" style="--d:0.12s">
+        <div class="stat-icon emerald"><i class="fa-solid fa-user-clock"></i></div>
+        <div class="stat-text">
+          <span class="stat-value" id="statRecent" data-count="0">0</span>
+          <span class="stat-label">Recently Added</span>
+        </div>
+      </div>
+
+      <div class="stat-card fade-in" style="--d:0.18s">
+        <div class="stat-icon amber"><i class="fa-solid fa-chart-simple"></i></div>
+        <div class="stat-text">
+          <span class="stat-value" id="statAvgAge" data-count="0">0</span>
+          <span class="stat-label">Average Age</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <div class="content-grid">
+
+      <!-- LEFT: Registration Card -->
+      <aside class="panel form-panel">
+
+        <div class="panel-card floating-card">
+          <div class="panel-header">
+            <div class="form-avatar-preview" id="formAvatarPreview">
+              <i class="fa-solid fa-user"></i>
+            </div>
+            <div>
+              <h2>Register Student</h2>
+              <p>Add a new record to the system</p>
+            </div>
+          </div>
+
+          <form id="studentForm" novalidate>
+
+            <div class="field">
+              <label for="name">Full Name</label>
+              <div class="input-wrap">
+                <i class="fa-regular fa-user"></i>
+                <input type="text" id="name" name="name" placeholder="Ariana Cole" required />
+              </div>
+              <span class="error-msg" data-error-for="name">Enter the student's full name</span>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="age">Age</label>
+                <div class="input-wrap">
+                  <i class="fa-regular fa-calendar"></i>
+                  <input type="number" id="age" name="age" placeholder="21" min="1" required />
+                </div>
+                <span class="error-msg" data-error-for="age">Enter a valid age</span>
+              </div>
+
+              <div class="field">
+                <label for="course">Course</label>
+                <div class="input-wrap">
+                  <i class="fa-solid fa-book"></i>
+                  <input type="text" id="course" name="course" placeholder="Computer Science" required />
+                </div>
+                <span class="error-msg" data-error-for="course">Enter a course</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="email">Email Address</label>
+              <div class="input-wrap">
+                <i class="fa-regular fa-envelope"></i>
+                <input type="email" id="email" name="email" placeholder="student@email.com" required />
+              </div>
+              <span class="error-msg" data-error-for="email">Enter a valid email address</span>
+            </div>
+
+            <button type="submit" class="btn-primary" id="submitBtn">
+              <span class="btn-label"><i class="fa-solid fa-plus"></i> Add Student</span>
+              <span class="btn-spinner"><i class="fa-solid fa-circle-notch fa-spin"></i></span>
+            </button>
+
+          </form>
+        </div>
+
+        <div class="panel-card floating-card tips-card">
+          <div class="tips-header">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <h3>Getting Started</h3>
+          </div>
+          <ul class="tips-list">
+            <li><i class="fa-solid fa-keyboard"></i> Press <kbd>⌘K</kbd> to jump to search from anywhere.</li>
+            <li><i class="fa-solid fa-filter"></i> Use the course chips above the list to filter instantly.</li>
+            <li><i class="fa-solid fa-pen"></i> Click <strong>Edit</strong> on any card to update a record in place.</li>
+          </ul>
+        </div>
+
+      </aside>
+
+      <!-- RIGHT: Student List -->
+      <section class="panel list-panel">
+
+        <div class="list-panel-header">
+          <div>
+            <h2>All Students</h2>
+            <p id="listSubtitle">Loading records…</p>
+          </div>
+          <span class="badge-live"><i class="fa-solid fa-circle"></i> Live</span>
+        </div>
+
+        <!-- Course filter chips -->
+        <div class="filter-row" id="filterRow">
+          <button type="button" class="chip active" data-course="">All Students</button>
+        </div>
+
+        <!-- Loading skeleton -->
+        <div class="skeleton-grid" id="loadingState">
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+        </div>
+
+        <!-- Empty state -->
+        <div class="empty-state" id="emptyState" hidden>
+          <div class="empty-icon"><i class="fa-solid fa-user-graduate"></i></div>
+          <h3>No students yet</h3>
+          <p>Add your first student using the form on the left to populate this dashboard.</p>
+        </div>
+
+        <!-- Student cards render here -->
+        <div id="studentList" class="student-grid"></div>
+
+      </section>
+
+    </div>
+
+  </main>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
