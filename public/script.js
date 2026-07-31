@@ -3,7 +3,7 @@
 // ======================================
 
 // ---------------- API ----------------
-const API = "http://localhost:3000";
+const API = window.location.origin;
 
 // ---------------- DOM ----------------
 const form = document.getElementById("studentForm");
